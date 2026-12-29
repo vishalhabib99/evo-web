@@ -1,1 +1,0 @@
-{"version":3,"file":"404-CqKK2e6F.js","names":["init"],"sources":["../../.marko-run/404.client-entry.marko"],"sourcesContent":["import Page from \"../../src/routes/+404.marko\";\n\n<Page/>\n"],"mappings":"A,0DAKAA,EAAK"}
