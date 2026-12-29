@@ -1,5 +1,19 @@
 # @evo-web/marko
 
+## 0.11.0
+
+### Minor Changes
+
+- [#1194](https://github.com/eBay/evo-web/pull/1194) [`e7448b8`](https://github.com/eBay/evo-web/commit/e7448b835e74d53a6526f8ef948d8d2430406ab9) Thanks [@LuLaValva](https://github.com/LuLaValva)! - Add `<evo-field>` and `<evo-fieldset>`. `<evo-field>` lays out a control, inline by default or as a block with `layout="block"`, with an `@label` and an `@description`. Its body receives `control`, the attributes to spread on the control (`id`, given as `controlId` or generated, `aria-describedby`, `required` and `disabled`), and `invalid`. `required` and `disabled` also mark the label. `@label`'s `position` is `"top"` (the default), `"start"` or `"end"`. An `@description` with `a11yErrorText` is an error: it shows an icon named by that text as well as color. A nested `@end` sits at the end of the description row, such as a character count. `invalid` is true when the description is an error. `<evo-fieldset>` groups controls under an `@legend`, described by its `@description`. `evo-input` now keeps an `aria-describedby` passed to it, alongside its prefix and postfix text.
+
+### Patch Changes
+
+- [#1215](https://github.com/eBay/evo-web/pull/1215) [`c165456`](https://github.com/eBay/evo-web/commit/c1654569df884fa7b8943d536b94197b9d663a4d) Thanks [@LuLaValva](https://github.com/LuLaValva)! - A floating label wraps a combobox the same way it wraps a textbox or select. A combobox with the `floating-label` class on itself is deprecated and still works until the next major version. The deprecated `floating-label__label--inline` now sits at the large offset inside a large control without needing `floating-label--large`.
+  
+  `ebay-textbox`, `ebay-select` and `ebay-combobox` in `@ebay/ebayui-core`, and `EbayTextbox`, `EbaySelect` and `EbayCombobox` in `@ebay/ui-core-react`, leave their floating labels to Skin's CSS and no longer depend on `makeup-floating-label`. A control with a floating label and no `placeholder` gets `" "`, so its label is in place before any JavaScript runs, and a select's empty option with text now shows that text under a floating label. Their comboboxes are now wrapped in the floating label like the textbox and select. `EbaySelect` sets `aria-invalid` on the select when `invalid` is set. `opaqueLabel` and `opaque-label` are deprecated, as a label over a textarea is opaque without them, and so are `onFloatingLabelInit` and `on-floating-label-init`, as floating labels no longer initialize; they still fire on mount and update. Both packages now need `@ebay/skin` 19.42.0 or later, which has the CSS they rely on.
+  
+  `@evo-web/marko` drops its unused `makeup-floating-label` dependency.
+
 ## 0.10.3
 
 ### Patch Changes
