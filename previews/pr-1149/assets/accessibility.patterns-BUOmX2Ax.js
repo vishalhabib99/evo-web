@@ -1,2 +1,0 @@
-/* empty css         */import{S as e}from"./_DxHs8lr8.js";import"./_CneKUU5c.js";e();
-//# sourceMappingURL=accessibility.patterns-BUOmX2Ax.js.map
