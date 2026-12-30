@@ -1,6 +1,6 @@
 import React from "react";
 import { vi } from "vitest";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { composeStories } from "@storybook/react-vite";
 import * as stories from "./index.stories";
@@ -37,6 +37,19 @@ describe("<EbayToggleButton />", () => {
 
         const snapshot = asFragment();
         expect(snapshot).toMatchSnapshot();
+    });
+    it("should pass other img attributes to the image", () => {
+        const onError = vi.fn();
+        const { getByAltText } = render(
+            <Default img={{ src: "missing.jpg", alt: "A shoe", loading: "lazy", onError }} />,
+        );
+
+        const image = getByAltText("A shoe");
+        expect(image).toHaveAttribute("src", "missing.jpg");
+        expect(image).toHaveAttribute("loading", "lazy");
+
+        fireEvent.error(image);
+        expect(onError).toHaveBeenCalledTimes(1);
     });
     it("should fire onToggle when clicking", async () => {
         const mockOnToggle = vi.fn();

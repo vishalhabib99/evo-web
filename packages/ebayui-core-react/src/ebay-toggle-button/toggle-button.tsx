@@ -41,23 +41,25 @@ const EbayToggleButton: FC<ToggleButtonProps> = ({
                 </span>
             );
         } else if (img) {
+            const { src, alt, fillPlacement, ...imgRest } = img;
+
             return (
                 <span className="toggle-button__image-container">
-                    {img.fillPlacement ? (
+                    {fillPlacement ? (
                         <span
                             role="img"
-                            aria-label={img.alt}
+                            aria-label={alt}
                             className="toggle-button__image"
                             style={{
-                                backgroundImage: `url(${img.src})`,
-                                backgroundPosition: img.fillPlacement || "center",
+                                backgroundImage: `url(${src})`,
+                                backgroundPosition: fillPlacement || "center",
                                 backgroundSize: "cover",
                                 backgroundRepeat: "no-repeat",
                             }}
                         />
                     ) : (
                         <span className="toggle-button__image">
-                            <img src={img.src} alt={img.alt} />
+                            <img {...imgRest} src={src} alt={alt} />
                         </span>
                     )}
                 </span>

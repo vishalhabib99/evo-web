@@ -8,9 +8,10 @@ type PressedEventData = {
 
 export type ToggleButtonEvent = EbayMouseEventHandler<HTMLButtonElement, PressedEventData>;
 
-export type ToggleButtonImge = {
+export type ToggleButtonImge = Omit<ComponentProps<"img">, "src" | "alt" | "children"> & {
     src: string;
     alt: string;
+    /** Shows the image as a background. The other `img` attributes are not used then. */
     fillPlacement?: string;
 };
 
